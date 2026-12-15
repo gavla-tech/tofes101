@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>טופס 101 – ניהול</title>
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1546b0;--blue-dark:#0b2a73;--gold:#f6b400;--gold-soft:#fff4d1;--bg:#eef2fa;--ink:#13224a;--muted:#64708c;--line:#e1e6f2;--red:#b52b27}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font-family:'Heebo',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:linear-gradient(160deg,var(--blue),var(--blue-dark));color:#fff;padding:18px 16px}
+header .in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header h1{margin:0;font-size:26px;font-weight:900}
+header h1 span{color:var(--gold)}
+header img{height:40px}
+nav{display:flex;gap:6px;margin-inline-start:auto}
+nav button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff}
+nav button.on{background:#fff;color:var(--blue)}
+main{max-width:1100px;margin:0 auto;padding:18px 14px 60px}
+button,select,input,textarea{font-family:inherit;font-size:15px}
+button{border:1px solid #c9d4ee;background:#fff;color:var(--ink);padding:8px 14px;border-radius:10px;cursor:pointer;min-height:40px}
+button:hover{background:#f5f8ff}
+button.pri{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:700}
+button.danger{color:var(--red);border-color:#efc3c1}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+input,select,textarea{border:1px solid #c9d4ee;border-radius:9px;padding:8px 10px;background:#fff;color:var(--ink);font-size:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.card h2{margin:0 0 10px;font-size:19px}
+.muted{color:var(--muted);font-size:14px}
+.err{color:var(--red);font-size:14px;min-height:20px;margin-top:6px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi b{display:block;font-size:32px;font-weight:900;color:var(--blue);line-height:1.1}
+.kpi span{font-size:13px;color:var(--muted)}
+.bars .r{display:grid;grid-template-columns:150px 1fr 44px;gap:10px;align-items:center;font-size:14px;padding:4px 0}
+.bars .t{background:var(--bg);height:12px;border-radius:6px;overflow:hidden}
+.bars .t i{display:block;height:100%;background:var(--blue);border-radius:6px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:right;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500;font-size:13px;white-space:nowrap}
+td a{color:var(--blue)}
+.pbar{width:90px;height:8px;background:var(--bg);border-radius:4px;overflow:hidden;display:inline-block;vertical-align:middle;margin-inline-end:6px}
+.pbar i{display:block;height:100%;background:var(--blue)}
+.stale{color:var(--red)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.stg{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:#fbfcff}
+.stg.rem{border-style:dashed}
+.stg .hd{display:grid;grid-template-columns:2fr 2fr 110px 80px 80px auto;gap:8px;align-items:end}
+.stg label{font-size:12px;color:var(--muted);display:block}
+.stg label input,.stg label select{width:100%}
+.tk{display:grid;grid-template-columns:1fr 130px auto;gap:6px;margin-top:6px}
+.tk input{width:100%}
+.mini{min-height:34px;padding:4px 9px;font-size:13px}
+.det td{background:#f8faff}
+.det ul{margin:4px 0;padding-inline-start:18px}
+.det .ok{color:#2e7d32}.det .no{color:var(--muted)}
+@media(max-width:760px){.stg .hd{grid-template-columns:1fr 1fr}.tk{grid-template-columns:1fr}.bars .r{grid-template-columns:100px 1fr 40px}}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <img src="logo.png" alt="גב ללוחם">
+  <h1>טופס <span>101</span> · ניהול</h1>
+  <nav id="nav" class="hide">
+    <button data-v="dash" class="on">נתונים</button>
+    <button data-v="courses">קורסים</button>
+    <button data-v="tpl">תבניות</button>
+  </nav>
+</div></header>
+<main>
+  <section id="login" class="card" style="max-width:420px;margin:30px auto">
+    <h2>כניסה למנהלים</h2>
+    <form id="loginForm">
+      <input id="pw" type="password" placeholder="סיסמה" autocomplete="current-password" style="width:100%">
+      <button class="pri" style="width:100%;margin-top:10px">כניסה</button>
+      <div class="err" id="loginErr"></div>
+    </form>
+  </section>
+
+  <section id="v-dash" class="hide">
+    <div class="kpis" id="kpis"></div>
+    <div class="card"><h2>קורסים לפי תוכנית</h2><div class="bars" id="byProg"></div></div>
+    <div class="card"><h2>המשימות שמסומנות הכי מעט</h2><p class="muted" id="leastNote"></p><div class="bars" id="least"></div></div>
+  </section>
+
+  <section id="v-courses" class="hide">
+    <div class="card">
+      <div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">כל הקורסים</h2><input id="q" placeholder="חיפוש: תוכנית, עיר, מנחה, טלפון" style="min-width:240px"></div>
+      <div class="scroll"><table><thead><tr><th>תוכנית</th><th>עיר ושנה</th><th>מנחה</th><th>טלפון</th><th>פתיחה</th><th>התקדמות</th><th>שלב נוכחי</th><th>פעילות אחרונה</th><th></th></tr></thead><tbody id="ctable"></tbody></table></div>
+    </div>
+  </section>
+
+  <section id="v-tpl" class="hide">
+    <div class="card">
+      <div class="row">
+        <label for="tplProg"><b>תוכנית:</b></label>
+        <select id="tplProg"></select>
+        <span class="muted" id="tplInfo"></span>
+      </div>
+      <p class="muted" style="margin:10px 0 0">שינוי בתבנית חל על כל הקורסים של התוכנית, גם קיימים. סימונים שכבר נעשו נשמרים; משימה שנמחקת יוצאת מהספירה. "התחלה" ו"סוף" = ימים ביחס ליום הפתיחה (מספר שלילי = לפני הפתיחה).</p>
+    </div>
+    <div id="tplEdit"></div>
+    <div class="row" id="tplBtns" style="position:sticky;bottom:0;background:var(--bg);padding:10px 0">
+      <button id="addStage">+ שלב חדש</button>
+      <button class="pri" id="saveTpl">שמירת התבנית</button>
+      <button class="danger" id="delTpl">מחיקת התבנית (חזרה לפוקוס)</button>
+      <span class="muted" id="saveMsg"></span>
+    </div>
+  </section>
+</main>
+<script>
+{
+const API="https://script.google.com/macros/s/AKfycbzyavvysCzaMZPt71afOnuyZx63TCHF4c9cXSqvJyFtp_jIbhhmI-1GTxOtsHAzM0X5/exec";
+const SITE="https://tochen.gavla.org.il/tofes101/";
+const $=id=>document.getElementById(id);
+const esc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let PW="",DATA=null,TPL=null,CUR="";
+try{PW=sessionStorage.getItem("t101pw")||""}catch(e){}
+function api(body){
+  return fetch(API,{method:"POST",body:JSON.stringify(Object.assign({pw:PW},body)),credentials:"omit",redirect:"follow"})
+    .then(r=>r.json()).then(j=>{if(!j.ok)throw new Error(j.error||"שגיאה");return j.data});
+}
+function load(){
+  return api({api:"adminData"}).then(d=>{DATA=d;$("login").classList.add("hide");$("nav").classList.remove("hide");renderAll();view(location.hash.slice(1)||"dash")});
+}
+$("loginForm").addEventListener("submit",e=>{
+  e.preventDefault();PW=$("pw").value;$("loginErr").textContent="בודק…";
+  load().then(()=>{try{sessionStorage.setItem("t101pw",PW)}catch(e){}}).catch(err=>{$("loginErr").textContent=err.message});
+});
+$("pw").addEventListener("input",()=>$("loginErr").textContent="");
+function view(v){
+  if(!["dash","courses","tpl"].includes(v))v="dash";
+  ["dash","courses","tpl"].forEach(x=>$("v-"+x).classList.toggle("hide",x!==v));
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  try{history.replaceState(null,"","#"+v)}catch(e){}
+}
+$("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b)view(b.dataset.v)});
+
+// ---------- חישובים ----------
+const tplOf=p=>DATA.templates[p]||DATA.templates[DATA.defaultProgram]||{stages:[]};
+function keysOf(s){if(s.kind==="reminder")return[];if(s.kind==="grid"){const k=[];for(let r=1;r<=(s.rows||0);r++)s.tasks.forEach(t=>k.push(t.id+"@"+r));return k}return s.tasks.map(t=>t.id)}
+function pct(c){const set=new Set(c.checked),ks=tplOf(c.program).stages.flatMap(keysOf);return ks.length?Math.round(ks.filter(k=>set.has(k)).length/ks.length*100):0}
+function dayNum(c){if(!c.start)return null;const p=c.start.split("-").map(Number),s=new Date(p[0],p[1]-1,p[2]),t=new Date();return Math.round((new Date(t.getFullYear(),t.getMonth(),t.getDate())-s)/864e5)}
+function curStage(c){const d=dayNum(c);if(d==null)return"–";const st=tplOf(c.program).stages.filter(s=>s.kind!=="reminder"&&s.start!==""&&s.start!=null&&d>=s.start&&(s.end==null||s.end===""||d<=s.end));return st.length?st.map(s=>s.title).join(", "):(d<0?"לפני הפתיחה":"אחרי הסיום")}
+function daysAgo(s){if(!s)return 999;const p=s.split("-").map(Number);return Math.round((Date.now()-new Date(p[0],p[1]-1,p[2]))/864e5)}
+const dmy=s=>s?s.split("-").reverse().join("."):"";
+
+function renderAll(){renderDash();renderCourses();renderTplSelect()}
+function renderDash(){
+  const cs=DATA.courses,facs=new Set(cs.map(c=>c.fac.trim())),active=cs.filter(c=>daysAgo(c.last)<=14).length;
+  const avg=cs.length?Math.round(cs.reduce((a,c)=>a+pct(c),0)/cs.length):0;
+  $("kpis").innerHTML=[[cs.length,"קורסים"],[facs.size,"מנחים"],[active,"פעילים בשבועיים האחרונים"],[avg+"%","התקדמות ממוצעת"]].map(k=>`<div class="kpi"><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join("");
+  const by={};cs.forEach(c=>by[c.program]=(by[c.program]||0)+1);
+  const mx=Math.max(1,...Object.values(by));
+  $("byProg").innerHTML=Object.keys(by).sort((a,b)=>by[b]-by[a]).map(p=>`<div class="r"><span>${esc(p)}</span><div class="t"><i style="width:${by[p]/mx*100}%"></i></div><b>${by[p]}</b></div>`).join("")||`<p class="muted">עוד אין קורסים.</p>`;
+  // משימות שמסומנות הכי מעט – רק בקורסים שכבר עברו את זמן השלב
+  const stat={};
+  cs.forEach(c=>{const d=dayNum(c),set=new Set(c.checked);tplOf(c.program).stages.forEach(s=>{if(s.kind==="reminder"||s.kind==="grid")return;if(d==null||s.end==null||s.end===""||d<=s.end)return;s.tasks.forEach(t=>{const k=c.program+"|"+t.text;stat[k]=stat[k]||{p:c.program,t:t.text,n:0,y:0};stat[k].n++;if(set.has(t.id))stat[k].y++})})});
+  const L=Object.values(stat).filter(x=>x.n>=1).sort((a,b)=>a.y/a.n-b.y/b.n).slice(0,10);
+  $("leastNote").textContent="רק בקורסים שזמן השלב שלהם כבר עבר.";
+  $("least").innerHTML=L.map(x=>{const v=Math.round(x.y/x.n*100);return `<div class="r"><span title="${esc(x.t)}">${esc(x.p)}</span><div><div style="font-size:13px">${esc(x.t)}</div><div class="t"><i style="width:${v}%"></i></div></div><b>${v}%</b></div>`}).join("")||`<p class="muted">עוד אין מספיק נתונים.</p>`;
+}
+function renderCourses(){
+  const q=$("q").value.trim();
+  const list=DATA.courses.filter(c=>!q||[c.program,c.city,c.fac,c.phone].join(" ").includes(q)).sort((a,b)=>(b.last||"").localeCompare(a.last||""));
+  $("ctable").innerHTML=list.map(c=>{const p=pct(c),st=daysAgo(c.last)>14;return `<tr data-code="${esc(c.code)}"><td>${esc(c.program)}</td><td>${esc(c.city)}</td><td>${esc(c.fac)}</td><td dir="ltr" style="text-align:right">${esc(c.phone)}</td><td>${esc(dmy(c.start))}</td><td><span class="pbar"><i style="width:${p}%"></i></span>${p}%</td><td>${esc(curStage(c))}</td><td class="${st?"stale":""}">${esc(dmy(c.last))}</td><td class="row" style="flex-wrap:nowrap"><button class="mini" data-act="det">פירוט</button><a class="mini" href="${SITE}?c=${encodeURIComponent(c.code)}" target="_blank" rel="noopener">פתיחה</a><button class="mini danger" data-act="del">מחיקה</button></td></tr>`}).join("")||`<tr><td colspan="9" class="muted">אין קורסים.</td></tr>`;
+}
+$("q").addEventListener("input",renderCourses);
+$("ctable").addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;const tr=b.closest("tr"),code=tr.dataset.code,c=DATA.courses.find(x=>x.code===code);
+  if(b.dataset.act==="det"){
+    const nx=tr.nextElementSibling;if(nx&&nx.classList.contains("det")){nx.remove();return}
+    const set=new Set(c.checked);
+    const html=tplOf(c.program).stages.filter(s=>s.kind!=="reminder").map(s=>{const ks=s.kind==="grid"?[]:s.tasks;return `<b>${esc(s.title)}</b>${s.kind==="grid"?` <span class="muted">(${keysOf(s).filter(k=>set.has(k)).length}/${keysOf(s).length})</span>`:""}<ul>${ks.map(t=>`<li class="${set.has(t.id)?"ok":"no"}">${set.has(t.id)?"✓":"○"} ${esc(t.text)}</li>`).join("")}</ul>`}).join("");
+    tr.insertAdjacentHTML("afterend",`<tr class="det"><td colspan="9">${html}</td></tr>`);
+  }
+  if(b.dataset.act==="del"){
+    if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="בטוח? למחוק";setTimeout(()=>{b.dataset.sure="";b.textContent="מחיקה"},4000);return}
+    b.disabled=true;api({api:"adminDeleteCourse",c:code}).then(()=>{DATA.courses=DATA.courses.filter(x=>x.code!==code);renderAll()}).catch(err=>{b.disabled=false;alertMsg(err.message)});
+  }
+});
+function alertMsg(m){$("saveMsg").textContent=m}
+
+// ---------- עורך תבניות ----------
+function renderTplSelect(){
+  $("tplProg").innerHTML=DATA.programs.map(p=>`<option>${esc(p)}</option>`).join("");
+  if(CUR)$("tplProg").value=CUR;openTpl($("tplProg").value);
+}
+$("tplProg").addEventListener("change",()=>openTpl($("tplProg").value));
+function openTpl(p){
+  CUR=p;const own=!!DATA.templates[p];
+  TPL=JSON.parse(JSON.stringify(tplOf(p)));
+  $("tplInfo").textContent=own?"תבנית משלה":"אין לה תבנית משלה – משתמשת בתבנית של "+DATA.defaultProgram+". שמירה תיצור לה תבנית נפרדת.";
+  $("delTpl").classList.toggle("hide",!own||p===DATA.defaultProgram);
+  $("saveMsg").textContent="";renderTpl();
+}
+const uid=p=>p+Math.random().toString(36).slice(2,7);
+function renderTpl(){
+  $("tplEdit").innerHTML=TPL.stages.map((s,i)=>`<div class="stg ${s.kind==="reminder"?"rem":""}" data-i="${i}">
+   <div class="hd">
+    <label>כותרת<input data-f="title" value="${esc(s.title)}"></label>
+    <label>תיאור<input data-f="sub" value="${esc(s.sub||"")}"></label>
+    <label>סוג<select data-f="kind"><option value="list"${s.kind==="list"?" selected":""}>רשימה</option><option value="grid"${s.kind==="grid"?" selected":""}>טבלה חודשית</option><option value="reminder"${s.kind==="reminder"?" selected":""}>תזכורת (בלי סימון)</option></select></label>
+    <label>התחלה<input data-f="start" type="number" dir="ltr" value="${esc(s.start)}"></label>
+    <label>סוף<input data-f="end" type="number" dir="ltr" value="${esc(s.end)}"></label>
+    <div class="row"><button class="mini" data-a="up" aria-label="הזזה למעלה">▲</button><button class="mini" data-a="down" aria-label="הזזה למטה">▼</button><button class="mini danger" data-a="delS">מחיקה</button></div>
+   </div>
+   ${s.kind==="grid"?`<div class="row" style="margin-top:6px"><label style="width:auto">שורות<input data-f="rows" type="number" value="${esc(s.rows||3)}" style="width:80px"></label><label style="width:auto">תווית שורה<input data-f="rowLabel" value="${esc(s.rowLabel||"חודש")}" style="width:120px"></label></div>`:""}
+   ${s.tasks.map((t,j)=>`<div class="tk" data-j="${j}"><input data-t="text" value="${esc(t.text)}" aria-label="משימה"><input data-t="tag" value="${esc(t.tag||"")}" placeholder="תגית (למשל מפגש 7)" aria-label="תגית"><div class="row" style="flex-wrap:nowrap"><button class="mini" data-a="tup" aria-label="משימה למעלה">▲</button><button class="mini" data-a="tdown" aria-label="משימה למטה">▼</button><button class="mini danger" data-a="delT" aria-label="מחיקת משימה">✕</button></div></div>`).join("")}
+   <button class="mini" data-a="addT" style="margin-top:8px">+ משימה</button>
+  </div>`).join("");
+}
+$("tplEdit").addEventListener("input",e=>{
+  const st=e.target.closest("[data-i]");if(!st)return;const s=TPL.stages[+st.dataset.i];
+  if(e.target.dataset.f){const f=e.target.dataset.f;let v=e.target.value;if(["start","end","rows"].includes(f))v=v===""?"":Number(v);s[f]=v;if(f==="kind")renderTpl()}
+  if(e.target.dataset.t){const t=s.tasks[+e.target.closest("[data-j]").dataset.j];t[e.target.dataset.t]=e.target.value}
+  $("saveMsg").textContent="יש שינויים שלא נשמרו";
+});
+$("tplEdit").addEventListener("click",e=>{
+  const b=e.target.closest("[data-a]");if(!b)return;const i=+b.closest("[data-i]").dataset.i,S=TPL.stages,s=S[i];
+  const tj=b.closest("[data-j]"),j=tj?+tj.dataset.j:-1;
+  const sw=(a,x,y)=>{if(y<0||y>=a.length)return;[a[x],a[y]]=[a[y],a[x]]};
+  if(b.dataset.a==="delS"&&!confirmBtn(b))return;
+  ({up:()=>sw(S,i,i-1),down:()=>sw(S,i,i+1),delS:()=>S.splice(i,1),
+    tup:()=>sw(s.tasks,j,j-1),tdown:()=>sw(s.tasks,j,j+1),delT:()=>s.tasks.splice(j,1),
+    addT:()=>s.tasks.push({id:uid("x"),text:"",tag:""})})[b.dataset.a]();
+  renderTpl();
+  $("saveMsg").textContent="יש שינויים שלא נשמרו";
+});
+function confirmBtn(b){if(b.dataset.sure==="1")return true;const o=b.textContent;b.dataset.sure="1";b.textContent="בטוח?";setTimeout(()=>{if(b.isConnected){b.dataset.sure="";b.textContent=o}},3000);return false}
+$("addStage").onclick=()=>{TPL.stages.push({id:uid("st"),title:"שלב חדש",sub:"",ic:"list",done:"השלב הושלם",kind:"list",start:"",end:"",tasks:[{id:uid("x"),text:"",tag:""}]});renderTpl();$("tplEdit").lastElementChild.scrollIntoView({behavior:"smooth"});$("saveMsg").textContent="יש שינויים שלא נשמרו"};
+$("saveTpl").onclick=()=>{
+  TPL.stages.forEach(s=>s.tasks=s.tasks.filter(t=>t.text.trim()));
+  if(TPL.stages.some(s=>!String(s.title).trim())){$("saveMsg").textContent="לכל שלב צריך כותרת";return}
+  $("saveMsg").textContent="שומר…";
+  api({api:"adminSaveTemplate",program:CUR,template:TPL}).then(()=>{DATA.templates[CUR]=JSON.parse(JSON.stringify(TPL));openTpl(CUR);$("saveMsg").textContent="נשמר ✓";renderDash();renderCourses()}).catch(err=>$("saveMsg").textContent=err.message);
+};
+$("delTpl").onclick=()=>{
+  if(!confirmBtn($("delTpl")))return;
+  api({api:"adminDeleteTemplate",program:CUR}).then(()=>{delete DATA.templates[CUR];openTpl(CUR);$("saveMsg").textContent="נמחקה – התוכנית משתמשת בתבנית של "+DATA.defaultProgram}).catch(err=>$("saveMsg").textContent=err.message);
+};
+addEventListener("beforeunload",e=>{if($("saveMsg").textContent==="יש שינויים שלא נשמרו"){e.preventDefault();e.returnValue=""}});
+
+if(PW)load().catch(()=>{PW="";try{sessionStorage.removeItem("t101pw")}catch(e){}});
+}
+</script>
+</body>
+</html>
