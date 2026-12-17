@@ -203,15 +203,6 @@ button:hover{background:#fff}
 
   <div class="screen" id="scMain">
     <main id="stages"></main>
-    <div class="card share" id="shareCard">
-      <h2>הקישור האישי שלך</h2>
-      <p style="margin:0">אפשר לחזור לקורס גם עם מספר הטלפון, או לשמור את הקישור:</p>
-      <div class="btns">
-        <a class="wa" id="waBtn" target="_blank" rel="noopener">שליחה לעצמי בווטסאפ</a>
-        <button id="copyBtn">העתקת קישור</button>
-      </div>
-      <div class="linkbox" id="linkBox"></div>
-    </div>
     <div class="foot">
       <button id="switchBtn">מעבר לקורס אחר</button>
       <button id="newBtn">פתיחת קורס חדש</button>
@@ -315,11 +306,7 @@ function start(d){
   if(target)setTimeout(()=>{const el=$("st-"+target.id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})},350);
 }
 
-function fillShare(){
-  const url=myUrl();
-  $("linkBox").textContent=url;
-  $("waBtn").href="https://wa.me/?text="+encodeURIComponent("הקישור שלי לטופס 101 – "+COURSE.name+":\n"+url);
-}
+function fillShare(){}
 
 // ---------- בנייה ----------
 const root=$("stages");
@@ -459,7 +446,6 @@ $("startIn").addEventListener("change",()=>{
   COURSE.start=v;refresh();
   api({api:"setStart",c:CODE,start:v}).then(()=>toast("תאריך הפתיחה עודכן")).catch(()=>toast("העדכון נכשל. נסה שוב"));
 });
-$("copyBtn").onclick=()=>{navigator.clipboard.writeText(myUrl()).then(()=>toast("הקישור הועתק"),()=>toast("סמן את הקישור והעתק ידנית"))};
 function toSetup(tab){
   lsSet("");CODE="";COURSE=null;$("heroCourse").style.display="none";
   ["inProg","inName","inFac","inStart","inPhone"].forEach(id=>$(id).value="");lastFull=null;
