@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.json">
+<script>
+// באייפון האייקון במסך הבית לא רואה את הזיכרון של ספארי. בלי manifest הוא נשמר עם הכתובת הנוכחית, כולל קוד הקורס.
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+if(IOS)document.querySelector('link[rel="manifest"]').remove();
+</script>
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#1546b0">
@@ -182,7 +187,7 @@ button:hover{background:#fff}
         <input id="inStart" type="date">
         <label for="inFac">השם שלך</label>
         <input id="inFac" placeholder="ישראל ישראלי" autocomplete="name">
-        <label for="inPhone">טלפון <span class="opt">(לא חובה · כדי לחזור לקורס מכל מכשיר)</span></label>
+        <label for="inPhone">טלפון <span class="opt">(כדי לחזור לקורס מכל מכשיר)</span></label>
         <input id="inPhone" type="tel" inputmode="tel" placeholder="050-0000000" autocomplete="tel">
         <button class="primary" id="btnCreate" type="submit">יאללה, מתחילים</button>
         <div class="err" id="setupErr"></div>
@@ -456,7 +461,8 @@ function toSetup(tab){
 $("newBtn").onclick=()=>toSetup("new");
 $("switchBtn").onclick=()=>toSetup("phone");
 
-load(INIT_CODE||lsGet());
+// באייקון של אייפון: אם עברו בתוכו לקורס אחר, ממשיכים מהקורס האחרון ולא מזה שהיה בהתקנה
+load((IOS&&navigator.standalone&&lsGet())||INIT_CODE||lsGet());
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 </script>
 </body>
