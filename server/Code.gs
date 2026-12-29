@@ -1,10 +1,10 @@
 /**
  * טופס 101 למנחה – גב ללוחם · גרסה 2
  * השרת: שומר קורסים, סימונים ותבניות (צ'קליסט לכל תוכנית) בגיליון.
- * האתר עצמו יושב ב-GitHub (tochen.gavla.org.il/tofes101) ומדבר עם הקוד הזה.
+ * האתר עצמו יושב ב-GitHub (programs.gavla.org.il/tofes101) ומדבר עם הקוד הזה.
  */
 
-const PUBLIC_URL = 'https://tochen.gavla.org.il/tofes101/';
+const PUBLIC_URL = 'https://programs.gavla.org.il/tofes101/';
 const SH_COURSES = 'קורסים';
 const SH_TEMPLATES = 'תבניות';
 const SH_OLD = 'קורסים (גרסה 1)';
